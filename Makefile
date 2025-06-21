@@ -1,3 +1,4 @@
+.PHONY: run test flake bandit checkrst pyroma
 
 bandit:
 	bandit -r ./create_aio_app -x create_aio_app/template -s B101
@@ -19,3 +20,6 @@ test:
 	create-aio-app project_new
 	doc8 project_new/docs/
 	cd project_new/ && make lint && make mypy && docker-compose up test && docker-compose stop
+
+run:
+	python -m create_aio_app
